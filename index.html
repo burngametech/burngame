@@ -683,15 +683,4 @@
   });
 
   window.addEventListener('keydown', (e) => {
-    const map = { 'd': 0, 'f': 1, 'j': 2, 'k': 3 };
-    if (map[e.key.toLowerCase()] !== undefined) {
-      handleLaneTap(map[e.key.toLowerCase()]);
-    }
-  });
-
-  document.getElementById('start-btn').addEventListener('click', startGame);
-  document.getElementById('restart-btn').addEventListener('click', startGame);
-})();
-</script>
-</body>
-</html>
+    const map = { 'd': 0, 'f': 1, 'j': 2,
