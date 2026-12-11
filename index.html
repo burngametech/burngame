@@ -643,29 +643,7 @@
     aura = 100;
 
     const nowPerf = performance.now();
-    lastFramePerf = nowPerf;
-    beatsStartPerf = nowPerf + (INTRO_WAIT_SEC * 1000);
-    nextSpawnPerf = beatsStartPerf;
-    isRunning = true;
-
-    if (INTRO_WAIT_SEC > 0) {
-      waitText.classList.remove('hidden');
-    } else {
-      waitText.classList.add('hidden');
-    }
-
-    updateHUD();
-
-    if (bgAudio.src) {
-      bgAudio.currentTime = 0;
-      bgAudio.play().catch(() => {});
-    }
-
-    if (animId) cancelAnimationFrame(animId);
-    animId = requestAnimationFrame(gameLoop);
-  }
-
-  function endGame() {
+    
     isRunning = false;
     waitText.classList.add('hidden');
     if (animId) cancelAnimationFrame(animId);
@@ -682,5 +660,3 @@
     });
   });
 
-  window.addEventListener('keydown', (e) => {
-    const map = { 'd': 0, 'f': 1, 'j': 2,
